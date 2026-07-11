@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python Academy</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="sidebarToggle" class="icon-btn" title="Show / hide lessons (Ctrl+B)" aria-label="Toggle lessons">☰</button>
+    <div class="brand">🐍 <span>Python Academy</span></div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <span id="progressText" class="progress-text">0 / 0</span>
+    </div>
+    <button id="resetBtn" class="ghost-btn" title="Clear all progress">Reset progress</button>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar"></nav>
+
+    <section class="lesson-pane">
+      <div id="lessonHeader" class="lesson-header"></div>
+      <div id="concept" class="concept"></div>
+
+      <div class="example-block">
+        <div class="block-label">Example — try running this</div>
+        <div id="exampleEditor" class="mini-editor"></div>
+        <div class="example-actions">
+          <button id="runExampleBtn" class="mini-btn">▶ Run example</button>
+        </div>
+        <pre id="exampleOutput" class="mini-output"></pre>
+      </div>
+
+      <div class="instructions-block">
+        <div class="block-label">Your task</div>
+        <div id="instructions" class="instructions"></div>
+        <button id="hintBtn" class="hint-btn">Show hint</button>
+        <div id="hint" class="hint hidden"></div>
+        <div class="datasets-note" id="datasetsNote"></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-toolbar">
+        <button id="runBtn" class="primary-btn">▶ Run <kbd>Ctrl↵</kbd></button>
+        <button id="checkBtn" class="success-btn">✓ Check answer</button>
+        <button id="solutionBtn" class="ghost-btn">Show solution</button>
+        <button id="resetCodeBtn" class="ghost-btn">Reset code</button>
+      </div>
+      <div id="editor" class="editor"></div>
+      <div id="resultBanner" class="result-banner hidden"></div>
+      <div class="console-wrap">
+        <div class="block-label dark">Output</div>
+        <pre id="output" class="console"></pre>
+      </div>
+      <div class="nav-buttons">
+        <button id="prevBtn" class="ghost-btn">← Previous</button>
+        <button id="nextBtn" class="primary-btn">Next lesson →</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
